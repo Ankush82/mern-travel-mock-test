@@ -5,7 +5,7 @@
 function isValidDateRange(startDate, endDate) {
   const start = new Date(startDate);
   const end = new Date(endDate);
-  return end >= start;
+  return end > start;
 }
 
 /**
@@ -13,7 +13,8 @@ function isValidDateRange(startDate, endDate) {
  * A `maxBudget` of null/undefined means "no budget limit" (always valid).
  */
 function isWithinBudget(cost, maxBudget) {
-  throw new Error("isWithinBudget is not implemented yet");
+  if (maxBudget === null || maxBudget === undefined) return true;
+  return cost <= maxBudget;
 }
 
 module.exports = { isValidDateRange, isWithinBudget };

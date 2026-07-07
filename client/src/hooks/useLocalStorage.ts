@@ -16,5 +16,10 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T)
     return stored !== null ? (JSON.parse(stored) as T) : initialValue;
   });
 
-  return [value, setValue];
+  const setAndPersist = (next: T) => {
+    setValue(next);
+    localStorage.setItem(key, JSON.stringify(next));
+  };
+
+  return [value, setAndPersist];
 }

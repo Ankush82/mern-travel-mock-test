@@ -38,10 +38,10 @@ function tripReducer(state: TripState, action: TripAction): TripState {
     }
     case "REMOVE_ITEM": {
       const items = state.items.filter((item) => item.destinationId !== action.destinationId);
-      return { ...state, items };
+      return { items, total: items.reduce((sum, item) => sum + itemCost(item), 0) };
     }
     case "CLEAR_TRIP":
-      return state;
+      return { items: [], total: 0 };
     default:
       return state;
   }

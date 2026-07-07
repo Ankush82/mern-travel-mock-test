@@ -15,7 +15,19 @@ interface DestinationListProps {
  * - if not loading, no error, and `destinations` is empty, render "No destinations found"
  * - otherwise render a DestinationCard per destination
  */
-export function DestinationList({ destinations, onAdd }: DestinationListProps) {
+export function DestinationList({ destinations, loading, error, onAdd }: DestinationListProps) {
+  if (loading) {
+    return <p role="status">Loading destinations...</p>;
+  }
+
+  if (error) {
+    return <p role="alert">{error}</p>;
+  }
+
+  if (destinations.length === 0) {
+    return <p>No destinations found</p>;
+  }
+
   return (
     <div className="destination-list">
       {destinations.map((d) => (

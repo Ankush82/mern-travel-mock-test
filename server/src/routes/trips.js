@@ -22,6 +22,10 @@ router.post("/", (req, res) => {
     return res.status(404).json({ error: "Destination not found" });
   }
 
+  if (!isValidDateRange(startDate, endDate)) {
+    return res.status(400).json({ error: "Invalid date range" });
+  }
+
   const nights = calculateNights(startDate, endDate);
   const totalCost = calculateTripCost({
     pricePerNight: destination.pricePerNight,
@@ -54,7 +58,7 @@ router.get("/", (req, res) => {
  * always strings, trip ids are stored as numbers), so nothing is ever removed.
  */
 router.delete("/:id", (req, res) => {
-  store.trips = store.trips.filter((t) => t.id !== req.params.id);
+  store.trips = store.trips.filter((t) => String(t.id) !== req.params.id);
   res.status(204).send();
 });
 

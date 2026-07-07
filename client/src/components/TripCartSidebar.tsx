@@ -21,7 +21,7 @@ export function TripCartSidebar() {
               {item.travelers} traveler{item.travelers > 1 ? "s" : ""}, {item.nights} night
               {item.nights > 1 ? "s" : ""}
             </span>
-            <button onClick={() => removeItem(item.name)}>Remove</button>
+            <button onClick={() => removeItem(item.destinationId)}>Remove</button>
           </li>
         ))}
       </ul>

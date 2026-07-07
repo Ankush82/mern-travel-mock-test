@@ -8,7 +8,14 @@ import { useEffect, type RefObject } from "react";
  * closes when clicking outside it.
  */
 export function useClickOutside(ref: RefObject<HTMLElement | null>, onOutsideClick: () => void): void {
-  // TODO: attach a "mousedown" listener on `document` that calls
-  // `onOutsideClick` when the click target is outside `ref.current`, and
-  // clean it up on unmount.
+  useEffect(() => {
+    const handleMouseDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) {
+        onOutsideClick();
+      }
+    };
+
+    document.addEventListener("mousedown", handleMouseDown);
+    return () => document.removeEventListener("mousedown", handleMouseDown);
+  }, [ref, onOutsideClick]);
 }

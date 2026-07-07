@@ -8,9 +8,10 @@
  */
 function filterDestinations(destinations, { search = "", category = "all", maxPricePerNight } = {}) {
   return destinations.filter((d) => {
-    const matchesSearch = d.name.includes(search);
+    const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase());
     const matchesCategory = category === "all" || d.category === category;
-    return matchesSearch && matchesCategory;
+    const matchesBudget = maxPricePerNight === undefined || d.pricePerNight <= maxPricePerNight;
+    return matchesSearch && matchesCategory && matchesBudget;
   });
 }
 

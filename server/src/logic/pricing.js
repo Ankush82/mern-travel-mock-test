@@ -24,8 +24,9 @@ function calculateNights(startDate, endDate) {
  *   discount codes are not applied at all.
  */
 function calculateTripCost({ pricePerNight, nights, travelers, discountCode }) {
-  const baseCost = pricePerNight * nights;
-  return Math.round(baseCost);
+  const baseCost = pricePerNight * nights * travelers;
+  const discount = DISCOUNT_CODES[discountCode] ?? 0;
+  return Math.round(baseCost * (1 - discount));
 }
 
 module.exports = { calculateNights, calculateTripCost, DISCOUNT_CODES };

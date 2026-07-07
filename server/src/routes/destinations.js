@@ -21,6 +21,9 @@ router.get("/", (req, res) => {
  */
 router.get("/:id", (req, res) => {
   const destination = destinations.find((d) => d.id === req.params.id);
+  if (!destination) {
+    return res.status(404).json({ error: "Destination not found" });
+  }
   res.json(destination);
 });
 
